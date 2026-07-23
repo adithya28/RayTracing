@@ -1,13 +1,16 @@
+use std::sync::Arc;
 use winit::application::ApplicationHandler;
 use winit::dpi::LogicalSize;
 use winit::event::WindowEvent;
 use winit::event_loop::ActiveEventLoop;
 use winit::window::{Window, WindowId};
+use futures::executor::block_on;
+
 
 use crate::config;
 #[derive(Default)]
 pub struct App {
-    window: Option<Window>,
+    window: Option<Arc<Window>>,
     instance: Option<wgpu::Instance>,
 }
 
@@ -20,10 +23,28 @@ impl ApplicationHandler for App {
                 .with_title("Hello World!!").with_inner_size(LogicalSize::new(config::WINDOW_WIDTH, config::WINDOW_HEIGHT));
 
             if let Ok(window) = event_loop.create_window(window_attributes) {
-                self.window = Some(window);
+                self.window = Option::from(Arc::new(window));
             }
+            self.instance= Option::from(wgpu::Instance::new(wgpu::InstanceDescriptor {
+                backends: wgpu::Backends::VULKAN,
+                flags: Default::default(),
+                memory_budget_thresholds: Default::default(),
+                backend_options: Default::default(),
+                display: None,
+            }));
+            let surface = self.instance.as_mut().unwrap().create_surface(self.window.clone().unwrap());
+            let adapter = block_on(self.instance.as_mut().unwrap().request_adapter(&wgpu::RequestAdapterOptions {
+                power_preference :wgpu::PowerPreference::default(),
+                compatible_surface:Some(&surface.unwrap()),
+                force_fallback_adapter:false,
+                apply_limit_buckets:true,
+
+            }));
+
+
+
         }
-    }
+        }
 
     // Handle incoming window events here
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {

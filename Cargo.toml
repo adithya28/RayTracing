@@ -11,3 +11,5 @@ log = "0.4"
 wgpu = "30.0"
 pollster = "1.0.1"
 config = "0.15.25"
+futures = "*"
+

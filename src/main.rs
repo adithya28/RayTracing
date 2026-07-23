@@ -1,5 +1,6 @@
 mod app;
 mod config;
+mod state;
 
 use winit::application::ApplicationHandler;
 use winit::event_loop::{ControlFlow, EventLoop};
