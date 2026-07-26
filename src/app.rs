@@ -40,12 +40,26 @@ impl ApplicationHandler for App {
                 apply_limit_buckets:true,
 
             }));
+            let (device, queue) = block_on(adapter.expect("REASON")
+                .request_device(&wgpu::DeviceDescriptor {
+                    label: None,
+                    required_features: wgpu::Features::empty(),
+                    experimental_features: wgpu::ExperimentalFeatures::disabled(),
+                    // WebGL doesn't support all of wgpu's features, so if
+                    // we're building for the web we'll have to disable some.
+                    required_limits: if cfg!(target_arch = "wasm32") {
+                        wgpu::Limits::downlevel_webgl2_defaults()
+                    } else {
+                        wgpu::Limits::default()
+                    },
+                    memory_hints: Default::default(),
+                    trace: wgpu::Trace::Off,
+                })).unwrap();
 
 
 
         }
         }
-
     // Handle incoming window events here
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
         match event {
