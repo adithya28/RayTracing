@@ -1,6 +1,6 @@
 # Ray Tracing in One Weekend (Rust)
 
-A complete CPU path tracer, following [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html) (Peter Shirley, Trevor David Black, Steve Hollasch), implemented in dependency-free Rust.
+A complete CPU path tracer, following [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html)
 
 The renderer supports everything from the book:
 
